@@ -2,6 +2,8 @@ package com.example.petstore.service;
 
 import com.example.petstore.model.Pet;
 import com.example.petstore.repository.PetRepository;
+import com.example.petstore.repository.PetSpecification;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -25,6 +27,15 @@ public class PetService {
 
     @Transactional(readOnly = true)
     public List<Pet> findByStatus(String status) { return petRepository.findByStatus(status); }
+
+    @Transactional(readOnly = true)
+    public List<Pet> search(String name, String status, String category) {
+        Specification<Pet> spec = Specification
+                .where(PetSpecification.hasName(name))
+                .and(PetSpecification.hasStatus(status))
+                .and(PetSpecification.hasCategory(category));
+        return petRepository.findAll(spec);
+    }
 
     public Pet save(Pet pet) { return petRepository.save(pet); }
 

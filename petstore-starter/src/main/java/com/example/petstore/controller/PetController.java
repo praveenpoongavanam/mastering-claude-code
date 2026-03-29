@@ -32,6 +32,14 @@ public class PetController {
         return petService.findByStatus(status);
     }
 
+    @GetMapping("/search")
+    public List<Pet> search(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String category) {
+        return petService.search(name, status, category);
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Pet create(@Valid @RequestBody Pet pet) { return petService.save(pet); }
